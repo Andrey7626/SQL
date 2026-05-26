@@ -16,7 +16,10 @@ jobs:
           distribution: 'adopt'
       - name: Container start
         uses: hoverkraft-tech/compose-action@v2.0.1
-      - name: Waiting for сontainer start
+        with:
+          compose-file: './docker-compose.yml'
+          services: 'mysql'
+      - name: Waiting for Container start
         run: sleep 30
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
